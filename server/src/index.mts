@@ -36,9 +36,6 @@ async function generateThumbHash(readableStream: Readable, res: Response) {
     resolveWithObject: true,
   });
   const thumbHash = rgbaToThumbHash(info.width, info.height, data);
-  console.log("width:", info.width);
-  console.log("height:", info.height);
-  console.log("thumbhash: ", thumbHash);
   const thumbHashBase64 = Buffer.from(thumbHash).toString("base64");
   console.log("thumbhashBase64", thumbHashBase64);
   return thumbHashBase64;
